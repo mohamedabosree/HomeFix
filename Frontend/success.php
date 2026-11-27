@@ -1,7 +1,7 @@
 <?php
 
 
-require_once '../backend/auth.php';
+require_once __DIR__ . '/../Backend/auth.php';
 
 if (!isLoggedIn()) {
     header("Location: auth.php");
