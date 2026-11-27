@@ -1,8 +1,8 @@
 <?php
 
 
-require_once '../backend/auth.php';
-require_once '../backend/db.php';
+require_once __DIR__ . '/../Backend/auth.php';
+require_once __DIR__ . '/../Backend/db.php';
 
 
 if (!isAdmin()) {
@@ -17,7 +17,7 @@ $user_count = mysqli_fetch_assoc(mysqli_query($connection, "SELECT COUNT(*) as t
 
 $tech_count = mysqli_fetch_assoc(mysqli_query($connection, "SELECT COUNT(*) as total FROM technicians"))['total'];
 
-$revenue = mysqli_fetch_assoc(mysqli_query($connection, "SELECT SUM(price) as total FROM services s JOIN bookings b ON s.id = b.service_id"))['total'] ?? 0;
+$revenue = mysqli_fetch_assoc(mysqli_query($connection, "SELECT SUM(s.price) as total FROM services s JOIN bookings b ON s.id = b.service_id WHERE b.status = 'completed'"))['total'] ?? 0;
 
 $pending_pay = mysqli_fetch_assoc(mysqli_query($connection, "SELECT COUNT(*) as total FROM payments WHERE status = 'pending'"))['total'];
 
@@ -40,7 +40,7 @@ $active_warranties = mysqli_fetch_assoc(mysqli_query($connection, "SELECT COUNT(
             <a class="navbar-brand fw-bold" href="index.php">HomeFix Admin</a>
             <div class="ms-auto d-flex align-items-center gap-3">
                 <span class="text-white-50 small">Admin: <?php echo htmlspecialchars($_SESSION['name']); ?></span>
-                <a href="../backend/logout.php" class="btn btn-outline-danger btn-sm">Logout</a>
+                <a href="../Backend/logout.php" class="btn btn-outline-danger btn-sm">Logout</a>
             </div>
         </div>
     </nav>
