@@ -1,9 +1,9 @@
 <?php
 
 
-require_once '../backend/auth.php';
-require_once '../backend/db.php';
-require_once '../backend/services_db.php';
+require_once __DIR__ . '/../Backend/auth.php';
+require_once __DIR__ . '/../Backend/db.php';
+require_once __DIR__ . '/../Backend/services_db.php';
 
 
 $total_points = 0;
@@ -92,7 +92,7 @@ $featured_services = array_slice($all_services, 0, 6);
                                         <li><a class="dropdown-item py-2" href="profile.php"><i class="bi bi-person-badge me-2 text-secondary"></i> My Account</a></li>
                                     <?php endif; ?>
                                     <li><hr class="dropdown-divider"></li>
-                                    <li><a class="dropdown-item py-2 text-danger" href="../backend/logout.php"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                                    <li><a class="dropdown-item py-2 text-danger" href="../Backend/logout.php"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
                                 <?php else: ?>
                                     <li><h6 class="dropdown-header text-primary fw-bold">Welcome, Guest</h6></li>
                                     <li><a class="dropdown-item py-2" href="auth.php"><i class="bi bi-box-arrow-in-right me-2 text-secondary"></i> Login / Sign Up</a></li>
