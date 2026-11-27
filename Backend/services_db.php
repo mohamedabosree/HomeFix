@@ -1,34 +1,33 @@
 <?php
 
-require_once '../backend/db.php';
+require_once __DIR__ . '/db.php';
 
 
 function getAllServices() {
     global $connection;
-    
-   
-    $query = "SELECT 
-                s.id, 
-                s.name, 
-                s.description, 
-                s.price, 
-                s.image_icon, 
+
+    $query = "SELECT
+                s.id,
+                s.name,
+                s.description,
+                s.price,
+                s.image_icon,
                 s.category_id,
-                c.category_name 
+                c.category_name
               FROM services s
               LEFT JOIN categories c ON s.category_id = c.category_id
               ORDER BY c.category_name ASC, s.name ASC";
-              
+
     $result = mysqli_query($connection, $query);
-    
+
     $services = array();
-    
+
     if ($result && mysqli_num_rows($result) > 0) {
         while ($row = mysqli_fetch_assoc($result)) {
             $services[] = $row;
         }
     }
-    
+
     return $services;
 }
 
@@ -37,26 +36,26 @@ function getServiceById($id) {
     global $connection;
 
     $safe_id = mysqli_real_escape_string($connection, $id);
-    
-    $query = "SELECT 
-                s.id, 
-                s.name, 
-                s.description, 
-                s.price, 
-                s.image_icon, 
+
+    $query = "SELECT
+                s.id,
+                s.name,
+                s.description,
+                s.price,
+                s.image_icon,
                 s.category_id,
-                c.category_name 
+                c.category_name
               FROM services s
               LEFT JOIN categories c ON s.category_id = c.category_id
-              WHERE s.id = '$safe_id' 
+              WHERE s.id = '$safe_id'
               LIMIT 1";
-              
+
     $result = mysqli_query($connection, $query);
-    
+
     if ($result && mysqli_num_rows($result) > 0) {
         return mysqli_fetch_assoc($result);
     }
-    
+
     return null;
 }
 ?>
