@@ -1,8 +1,8 @@
 <?php
 
 
-require_once '../backend/auth.php';
-require_once '../backend/db.php'; 
+require_once __DIR__ . '/../Backend/auth.php';
+require_once __DIR__ . '/../Backend/db.php'; 
 
 if (!isLoggedIn()) {
     header("Location: auth.php");
@@ -14,7 +14,7 @@ $u_id = (int)$_SESSION['user_id'];
 
 $user_query = "SELECT u.id, u.name, u.email, u.role, u.phone, l.city, l.street_name 
                FROM users u 
-               LEFT JOIN locations l ON u.id = l.user_id 
+               LEFT JOIN locations l ON u.location_id = l.location_id 
                WHERE u.id = '$u_id' LIMIT 1";
 $user_result = mysqli_query($connection, $user_query);
 $user = mysqli_fetch_assoc($user_result);
@@ -73,7 +73,7 @@ $initials = count($nameParts) >= 2
                         <li><h6 class="dropdown-header text-primary fw-bold"><?php echo htmlspecialchars($user['name']); ?></h6></li>
                         <li><a class="dropdown-item py-2 active" href="profile.php"><i class="bi bi-gear me-2 text-secondary"></i> Settings</a></li>
                         <li><hr class="dropdown-divider"></li>
-                        <li><a class="dropdown-item py-2 text-danger" href="../backend/logout.php"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
+                        <li><a class="dropdown-item py-2 text-danger" href="../Backend/logout.php"><i class="bi bi-box-arrow-right me-2"></i> Logout</a></li>
                     </ul>
                 </div>
             </div>
@@ -126,7 +126,7 @@ $initials = count($nameParts) >= 2
                         </div>
                     <?php endif; ?>
 
-                    <form method="POST" action="../backend/profile_handler.php" class="needs-validation" novalidate>
+                    <form method="POST" action="../Backend/profile_handler.php" class="needs-validation" novalidate>
                         
                         <h3 class="h6 fw-bold text-dark mb-3">Personal & Contact Data</h3>
                         <div class="row g-3 mb-4">
