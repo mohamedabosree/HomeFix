@@ -1,9 +1,9 @@
 <?php
 
 
-require_once '../backend/auth.php';
-require_once '../backend/services_db.php';
-require_once '../backend/db.php'; 
+require_once __DIR__ . '/../Backend/auth.php';
+require_once __DIR__ . '/../Backend/services_db.php';
+require_once __DIR__ . '/../Backend/db.php'; 
 
 if (!isLoggedIn()) {
     $_SESSION['login_error'] = "Authentication required. Please log in to book a service.";
@@ -15,7 +15,10 @@ global $connection;
 $client_id = (int)$_SESSION['user_id'];
 
 
-$geo_query = "SELECT city, street_name FROM locations WHERE user_id = '$client_id' LIMIT 1";
+$geo_query = "SELECT l.city, l.street_name
+              FROM users u
+              LEFT JOIN locations l ON u.location_id = l.location_id
+              WHERE u.id = '$client_id' LIMIT 1";
 $geo_result = mysqli_query($connection, $geo_query);
 $geo_data = mysqli_fetch_assoc($geo_result);
 
@@ -72,7 +75,7 @@ foreach ($services as $service) {
                             </div>
                         <?php endif; ?>
 
-                        <form method="POST" action="../backend/book_handler.php" class="needs-validation" novalidate>
+                        <form method="POST" action="../Backend/book_handler.php" class="needs-validation" novalidate>
                             
                             <h2 class="h5 fw-bold text-dark mb-4 border-bottom pb-2">1. Service & Financial Details</h2>
                             
