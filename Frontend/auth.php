@@ -1,6 +1,6 @@
 <?php
 
-require_once '../backend/auth.php';
+require_once __DIR__ . '/../Backend/auth.php';
 
 if (isLoggedIn()) {
     if (isAdmin()) {
@@ -105,7 +105,7 @@ $active_tab = !empty($register_error) ? 'register' : 'login';
                                         <div class="alert alert-danger border-0 shadow-sm py-2 mb-4"><i class="bi bi-exclamation-triangle-fill me-2"></i><?php echo htmlspecialchars($login_error); ?></div>
                                     <?php endif; ?>
                                     
-                                    <form method="POST" action="../backend/login_handler.php" class="needs-validation" novalidate>
+                                    <form method="POST" action="../Backend/login_handler.php" class="needs-validation" novalidate>
                                         <div class="mb-4">
                                             <label class="form-label small fw-bold text-secondary">Email Address</label>
                                             <div class="input-group input-group-lg">
@@ -130,7 +130,7 @@ $active_tab = !empty($register_error) ? 'register' : 'login';
                                         <div class="alert alert-danger border-0 shadow-sm py-2 mb-4"><i class="bi bi-exclamation-triangle-fill me-2"></i><?php echo htmlspecialchars($register_error); ?></div>
                                     <?php endif; ?>
                                     
-                                    <form method="POST" action="../backend/register_handler.php" class="needs-validation" novalidate>
+                                    <form method="POST" action="../Backend/register_handler.php" class="needs-validation" novalidate>
                                         <div class="row g-3 mb-3">
                                             <div class="col-md-12">
                                                 <label class="form-label small fw-bold text-secondary">Full Identity Name</label>
