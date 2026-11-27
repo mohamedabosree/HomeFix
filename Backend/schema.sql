@@ -113,6 +113,9 @@ CREATE TABLE IF NOT EXISTS warranties (
 
 
 
+-- Default admin account. The password below is a one-time seed: the login code
+-- automatically upgrades it to a secure bcrypt hash on first sign-in.
+-- Change this password immediately after the first login.
 INSERT INTO users (name, email, password, role) VALUES
 ('HomeFix Administrator', 'admin@homefix.com', 'admin123', 'admin');
 
