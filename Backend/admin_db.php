@@ -1,7 +1,7 @@
 <?php
 
 
-require_once 'db.php';
+require_once __DIR__ . '/db.php';
 
 
 
@@ -67,7 +67,7 @@ function getAllUsers() {
    
     $query = "SELECT u.id, u.name, u.email, u.role, u.created_at, l.city, l.street_name 
               FROM users u 
-              LEFT JOIN locations l ON u.id = l.user_id 
+              LEFT JOIN locations l ON u.location_id = l.location_id
               ORDER BY u.id DESC";
     $result = mysqli_query($connection, $query);
     $users = array();
