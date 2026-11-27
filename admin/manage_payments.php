@@ -1,9 +1,9 @@
 <?php
 
 
-require_once '../backend/auth.php';
-require_once '../backend/admin_db.php';
-require_once '../backend/db.php';
+require_once __DIR__ . '/../Backend/auth.php';
+require_once __DIR__ . '/../Backend/admin_db.php';
+require_once __DIR__ . '/../Backend/db.php';
 
 if (!isAdmin()) {
     header("Location: ../Frontend/auth.php");
