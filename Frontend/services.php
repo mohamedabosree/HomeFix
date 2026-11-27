@@ -1,8 +1,8 @@
 <?php
 
 
-require_once '../backend/auth.php';
-require_once '../backend/services_db.php';
+require_once __DIR__ . '/../Backend/auth.php';
+require_once __DIR__ . '/../Backend/services_db.php';
 
 
 $services = getAllServices();
