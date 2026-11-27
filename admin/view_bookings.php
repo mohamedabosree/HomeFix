@@ -1,9 +1,8 @@
 <?php
-require_once '../backend/auth.php';
-require_once '../backend/db.php';
-// Find this section at the top of your admin files:
+require_once __DIR__ . '/../Backend/auth.php';
+require_once __DIR__ . '/../Backend/db.php';
+
 if (!isAdmin()) {
-    // Change this line:
     header("Location: ../Frontend/auth.php"); 
     exit;
 }
@@ -29,11 +28,11 @@ $bookings = mysqli_query($connection, "SELECT b.*, u.name as u_name, s.name as s
                 <tbody>
                     <?php while($b = mysqli_fetch_assoc($bookings)): ?>
                     <tr>
-                        <td><?php echo $b['u_name']; ?></td>
-                        <td><?php echo $b['s_name']; ?></td>
-                        <td><span class="badge bg-info"><?php echo $b['status']; ?></span></td>
+                        <td><?php echo htmlspecialchars($b['u_name']); ?></td>
+                        <td><?php echo htmlspecialchars($b['s_name']); ?></td>
+                        <td><span class="badge bg-info"><?php echo htmlspecialchars($b['status']); ?></span></td>
                         <td>
-                            <form method="POST" action="../backend/admin_handlers.php" class="d-flex gap-2">
+                            <form method="POST" action="../Backend/admin_handlers.php" class="d-flex gap-2">
                                 <input type="hidden" name="booking_id" value="<?php echo $b['id']; ?>">
                                 <select name="status" class="form-select form-select-sm">
                                     <option value="pending">Pending</option>
