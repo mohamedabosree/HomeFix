@@ -1,8 +1,8 @@
 <?php
 
 
-require_once '../backend/auth.php';
-require_once '../backend/admin_db.php';
+require_once __DIR__ . '/../Backend/auth.php';
+require_once __DIR__ . '/../Backend/admin_db.php';
 
 
 if (!isAdmin()) {
